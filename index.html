@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECO PARQUE POCINHO | Hub de Aventuras, Reservas & Experiências — Eng° Produção Alan Gondim</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React & ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    .font-serif-nature { font-family: 'Fraunces', Georgia, serif; }
+    .font-sans-clean { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .eco-gradient-text {
+      background: linear-gradient(135deg, #FDE047 0%, #A3E635 50%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-panel {
+      background: rgba(11, 20, 15, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    html { scroll-behavior: smooth; }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.5) saturate(4) hue-rotate(45deg);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-[#08100C] text-[#F4F7F4] antialiased">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    /**
+     * ECO PARQUE POCINHO | Hub de Aventuras, Lazer & Experiências na Natureza
+     * Designed by Eng° Produção Alan Gondim
+     */
+    const { useState, useMemo } = React;
+
+    const OFFICIAL_WHATSAPP_NUMBER = '5581987200829';
+    const OFFICIAL_WHATSAPP_DISPLAY = '+55 (81) 98720-0829';
+    const INSTAGRAM_HANDLE = '@ecoparquepocinho';
+    const INSTAGRAM_URL = 'https://www.instagram.com/ecoparquepocinho/';
+    const FACEBOOK_SHARE_BASE = 'https://www.facebook.com/sharer/sharer.php';
+    const PAYMENT_PORTAL_URL = 'https://pagamentos.ecoparquepocinho.com.br/checkout';
+    const PIX_KEY = '81987200829';
+
+    const LucideIcon = ({ name, className = "w-4 h-4" }) => {
+      const svgHtml = useMemo(() => {
+        if (!window.lucide || !window.lucide.icons || !window.lucide.icons[name]) return "";
+        const iconNode = window.lucide.icons[name];
+        const children = iconNode
+          .map(([tag, attrs]) => {
+            const attrStr = Object.entries(attrs)
+              .map(([k, v]) => `${k}="${v}"`)
+              .join(" ");
+            return `<${tag} ${attrStr}></${tag}>`;
+          })
+          .join("");
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}">${children}</svg>`;
+      }, [name, className]);
+
+      return <span className="inline-flex items-center justify-center shrink-0" dangerouslySetInnerHTML={{ __html: svgHtml }} />;
+    };
+
+    const SERVICES_DATA = [
+      {
+        id: 'combate-tiro',
+        category: 'Ação, Estratégia & Precisão',
+        title: 'Combate Tático & Tiro Esportivo',
+        modalitiesBadge: ['Paintball', 'Airsoft', 'Gel Blaster', 'Carabina'],
+        shortDesc: 'Arena natural em mata fechada para Paintball, Airsoft, Gel Blaster (kids & família) e estande de Carabina.',
+        fullDesc: 'Cenários naturais imersivos com trincheiras, mata nativa e obstáculos táticos. Equipamentos completos de proteção individual (máscaras térmicas, coletes e marcadores calibrados) com briefing e arbitragem especializada.',
+        iconName: 'Crosshair',
+        heroImage: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1400&q=85',
+        specialist: {
+          name: 'Cmte. Rodrigo Albuquerque',
+          role: 'Instrutor Chefe de Combate Tático & Segurança',
+          rating: '5.0',
+          reviews: 318,
+          certifications: ['Arbitragem Tática Certificada', 'EPIs Higienizados a Cada Bateria', 'Briefing de Segurança Obrigatório'],
+          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=85',
+          actionImage: 'https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&w=900&q=85',
+          calendarId: 'agenda.combate@ecoparquepocinho.com.br'
+        },
+        packages: [
+          {
+            id: 'paintball-squad',
+            name: 'Paintball Tático • Bateria Completa (Por Jogador)',
+            duration: '2 horas de arena',
+            unitPrice: 85,
+            priceLabel: 'R$ 85 / pessoa',
+            includes: ['Marcador, cilindro, colete e máscara térmica', '200 bolinhas biodegradáveis inclusas', '2 cenários exclusivos em mata nativa', 'Monitoria e arbitragem integral']
+          },
+          {
+            id: 'airsoft-ops',
+            name: 'Operação Airsoft MilSim (Por Jogador)',
+            duration: '3 horas de missão',
+            unitPrice: 95,
+            priceLabel: 'R$ 95 / pessoa',
+            includes: ['AEG calibrada + proteção facial completa', '400 BBs biodegradáveis de alta precisão', 'Missões táticas com objetivos cronometrados', 'Acesso livre à área de descanso e hidratação']
+          },
+          {
+            id: 'gel-carabina',
+            name: 'Combo Gel Blaster + Estande de Carabina',
+            duration: '1h30 de atividade',
+            unitPrice: 65,
+            priceLabel: 'R$ 65 / pessoa',
+            includes: ['Gel Blaster (ideal para jovens e famílias, sem impacto)', '30 disparos no estande de Carabina com alvo oficial', 'Óculos de proteção e instrução individual', 'Registro fotográfico da equipe']
+          }
+        ],
+        extraFieldLabel: 'Modalidade(s) escolhida(s) e perfil do grupo (Adulto / Juvenil)',
+        extraFieldPlaceholder: 'Ex: Paintball + Carabina para grupo de 10 amigos'
+      },
+      {
+        id: 'ecoturismo',
+        category: 'Biofilia & Contemplação',
+        title: 'Trilhas, Birdwatching & Pescaria',
+        modalitiesBadge: ['Trilhas', 'Observação de Pássaros', 'Pescaria'],
+        shortDesc: 'Imersão guiada na mata atlântica, rota de observação de aves silvestres e pescaria esportiva no lago.',
+        fullDesc: 'Reconecte-se com a biodiversidade do Eco Parque Pocinho. Trilhas interpretativas com diferentes níveis de intensidade, pontos silenciosos para avistamento de pássaros e lago preservado para pesca esportiva (pesque e solte).',
+        iconName: 'Trees',
+        heroImage: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=85',
+        specialist: {
+          name: 'Biól. Mariana Vasconcelos',
+          role: 'Condutora Ambiental & Especialista em Fauna',
+          rating: '5.0',
+          reviews: 204,
+          certifications: ['Condutora CADASTUR', 'Roteiro Birdwatching Catalogado', 'Manejo Sustentável do Lago'],
+          avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=85',
+          actionImage: 'https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?auto=format&fit=crop&w=900&q=85',
+          calendarId: 'agenda.ecoturismo@ecoparquepocinho.com.br'
+        },
+        packages: [
+          {
+            id: 'trilha-bird',
+            name: 'Trilha Ecológica Guiada + Observação de Pássaros',
+            duration: '2h30 de expedição',
+            unitPrice: 55,
+            priceLabel: 'R$ 55 / pessoa',
+            includes: ['Guia ambiental especializado na flora e fauna local', 'Guia ilustrado das aves do Parque Pocinho', 'Parada em mirante natural e nascente', 'Seguro aventura individual']
+          },
+          {
+            id: 'pescaria-day',
+            name: 'Day Use Pescaria Esportiva no Lago',
+            duration: 'Turno (4 horas)',
+            unitPrice: 70,
+            priceLabel: 'R$ 70 / pescador',
+            includes: ['Acesso aos decks exclusivos do lago preservado', 'Modalidade Pesque & Solte (tambaquis, tilápias e traíras)', 'Suporte com passaguá e tapete de proteção ao peixe', 'Acompanhante não-pescador com entrada cortesia']
+          },
+          {
+            id: 'imersao-completa',
+            name: 'Passaporte Natureza Total (Trilha + Aves + Pesca)',
+            duration: 'Dia inteiro (08h às 16h)',
+            unitPrice: 110,
+            priceLabel: 'R$ 110 / pessoa',
+            includes: ['Trilha matinal ao nascer do sol para birdwatching', 'Acesso livre ao lago de pescaria durante o dia', 'Uso de quiosques de apoio na área verde', 'Certificado digital de Explorador Eco Pocinho']
+          }
+        ],
+        extraFieldLabel: 'Interesse principal e nível de condicionamento do grupo',
+        extraFieldPlaceholder: 'Ex: Trilha leve com crianças + Pescaria à tarde'
+      },
+      {
+        id: 'lazer-infantil',
+        category: 'Diversão em Família',
+        title: 'Recreação Monitorada & Infláveis',
+        modalitiesBadge: ['Infláveis', 'Recreação'],
+        shortDesc: 'Parque de infláveis gigantes, gincanas ecológicas e monitores dedicados para crianças e famílias.',
+        fullDesc: 'Estrutura segura, cercada e 100% monitorada para que pais e responsáveis aproveitem o parque com tranquilidade enquanto as crianças vivem brincadeiras ao ar livre, longe das telas.',
+        iconName: 'Smile',
+        heroImage: 'https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1400&q=85',
+        specialist: {
+          name: 'Prof. Lucas Cavalcanti',
+          role: 'Coordenador de Recreação & Educação Lúdica',
+          rating: '4.99',
+          reviews: 276,
+          certifications: ['Primeiros Socorros Pediátricos', 'Recreação Inclusiva & Lúdica', 'Vistoria Técnica Diária dos Infláveis'],
+          avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=85',
+          actionImage: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=900&q=85',
+          calendarId: 'agenda.recreacao@ecoparquepocinho.com.br'
+        },
+        packages: [
+          {
+            id: 'passaporte-kids',
+            name: 'Passaporte Kids • Infláveis + Recreação',
+            duration: 'Turno (4 horas)',
+            unitPrice: 60,
+            priceLabel: 'R$ 60 / criança',
+            includes: ['Acesso ilimitado ao circuito de infláveis gigantes', 'Gincanas na grama, caça ao tesouro e jogos cooperativos', 'Equipe de monitores identificados em tempo integral', 'Pulseira de identificação inteligente']
+          },
+          {
+            id: 'aniversario-eco',
+            name: 'Pacote Aniversário & Confraternização na Natureza',
+            duration: '4 horas exclusivas',
+            unitPrice: 1450,
+            priceLabel: 'R$ 1.450 (Até 25 convidados)',
+            includes: ['Espaço reservado coberto em meio ao verde', '2 monitores exclusivos para gincanas e infláveis', 'Acesso liberado ao circuito infantil', 'Apoio logístico para decoração e buffet']
+          }
+        ],
+        extraFieldLabel: 'Faixa etária das crianças e tipo de evento',
+        extraFieldPlaceholder: 'Ex: 8 crianças entre 5 e 10 anos (Passeio de domingo)'
+      },
+      {
+        id: 'esporte-camping',
+        category: 'Arena Esportiva & Pernoite',
+        title: 'Campo de Futebol & Camping',
+        modalitiesBadge: ['Campo de Futebol', 'Camping'],
+        shortDesc: 'Gramado oficial para rachas e torneios, além de área segura de camping sob as estrelas.',
+        fullDesc: 'Infraestrutura completa para times amadores, eventos corporativos e campistas. Gramado nivelado com drenagem e área de camping estruturada com pontos de apoio, iluminação noturna e segurança monitorada 24h.',
+        iconName: 'Tent',
+        heroImage: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1400&q=85',
+        specialist: {
+          name: 'Gestor Henrique Moura',
+          role: 'Coordenador de Infraestrutura, Esportes & Camping',
+          rating: '4.98',
+          reviews: 165,
+          certifications: ['Segurança Monitorada 24h', 'Manutenção de Gramado Esportivo', 'Apoio Logístico a Grupos'],
+          avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=85',
+          actionImage: 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=900&q=85',
+          calendarId: 'agenda.esporte@ecoparquepocinho.com.br'
+        },
+        packages: [
+          {
+            id: 'futebol-hora',
+            name: 'Locação Campo de Futebol (Time / Grupo)',
+            duration: '2 horas de jogo',
+            unitPrice: 280,
+            priceLabel: 'R$ 280 / grupo',
+            includes: ['Gramado natural demarcado + redes oficiais', 'Bolas oficiais e coletes higienizados', 'Vestiários e ducha disponíveis', 'Estacionamento interno monitorado']
+          },
+          {
+            id: 'camping-pernoite',
+            name: 'Experiência Camping Sob as Estrelas (Pernoite)',
+            duration: 'Check-in 15h • Check-out 12h',
+            unitPrice: 90,
+            priceLabel: 'R$ 90 / campista',
+            includes: ['Área gramada plana e sombreada para barracas', 'Segurança patrimonial e monitoramento noturno', 'Acesso aos banheiros, duchas e área de fogueira controlada', 'Trilha matinal inclusa no dia seguinte']
+          },
+          {
+            id: 'day-use-corporativo',
+            name: 'Day Use Empresa / Escola (Futebol + Aventura)',
+            duration: 'Dia inteiro (08h às 17h)',
+            unitPrice: 120,
+            priceLabel: 'R$ 120 / participante',
+            includes: ['Uso exclusivo do Campo de Futebol e área de convivência', 'Torneio de integração + Gel Blaster ou Trilha', 'Coordenação de eventos do Eco Parque', 'Desconto progressivo acima de 30 pessoas']
+          }
+        ],
+        extraFieldLabel: 'Quantidade de barracas / times ou observações logísticas',
+        extraFieldPlaceholder: 'Ex: 4 barracas para sábado à noite + partida de futebol domingo 08h'
+      }
+    ];
+
+    const INITIAL_BOOKINGS = [
+      {
+        id: 'EPP-2026-412',
+        clientName: 'Rafael & Equipe Tática Recife',
+        groupInfo: '12 participantes • Airsoft & Carabina',
+        phone: '+55 (81) 98720-0829',
+        serviceId: 'combate-tiro',
+        serviceTitle: 'Combate Tático & Tiro Esportivo',
+        packageName: 'Operação Airsoft MilSim (Por Jogador)',
+        participants: 12,
+        totalPrice: 'R$ 1.140,00',
+        paymentMethod: 'Sinal 50% (R$ 570,00) via Link / PIX',
+        receiptFileName: 'comprovante_pix_rafael_epp412.pdf',
+        receiptPreviewUrl: null,
+        date: '2026-12-19',
+        time: '09:00',
+        specialistName: 'Cmte. Rodrigo Albuquerque',
+        details: 'Grupo fechado com equipamentos completos + estande carabina',
+        status: 'Reserva Confirmada • Comprovante Validado'
+      },
+      {
+        id: 'EPP-2026-413',
+        clientName: 'Família Mendes & Filhos',
+        groupInfo: '5 pessoas • Trilha + Infláveis + Pescaria',
+        phone: '+55 (81) 98720-0829',
+        serviceId: 'ecoturismo',
+        serviceTitle: 'Trilhas, Birdwatching & Pescaria',
+        packageName: 'Passaporte Natureza Total (Trilha + Aves + Pesca)',
+        participants: 5,
+        totalPrice: 'R$ 550,00',
+        paymentMethod: 'Integral (R$ 550,00) via Link de Pagamento',
+        receiptFileName: 'comprovante_pagamento_mendes.jpg',
+        receiptPreviewUrl: null,
+        date: '2026-12-20',
+        time: '08:00',
+        specialistName: 'Biól. Mariana Vasconcelos',
+        details: '2 crianças (6 e 9 anos) + 3 adultos',
+        status: 'Reserva Confirmada • Comprovante Validado'
+      }
+    ];
+
+    const INITIAL_EXPERIENCES = [
+      {
+        id: 'EXP-101',
+        author: 'Camila & Tiago Nogueira',
+        modality: 'Paintball & Trilhas',
+        dateLabel: '12/12/2026',
+        rating: 5,
+        caption: 'Domingo inesquecível no @ecoparquepocinho! A arena de Paintball na mata é sensacional, equipamentos super novos e a trilha ecológica fechou o dia com chave de ouro. Estrutura impecável para toda a família!',
+        mediaType: 'image',
+        mediaUrl: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=85',
+        likes: 48
+      },
+      {
+        id: 'EXP-102',
+        author: 'João Pedro Barreto',
+        modality: 'Pescaria & Camping',
+        dateLabel: '06/12/2026',
+        rating: 5,
+        caption: 'Acampar sob as estrelas e acordar com o canto dos pássaros à beira do lago no Eco Parque Pocinho não tem preço. Segurança nota 10 e atendimento acolhedor!',
+        mediaType: 'image',
+        mediaUrl: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1000&q=85',
+        likes: 63
+      },
+      {
+        id: 'EXP-103',
+        author: 'Fernanda Vasconcellos',
+        modality: 'Infláveis & Recreação',
+        dateLabel: '29/11/2026',
+        rating: 5,
+        caption: 'Comemoramos o aniversário do meu filho com os infláveis e a recreação monitorada. As crianças ficaram longe do celular o dia inteiro e se divertiram demais na natureza!',
+        mediaType: 'image',
+        mediaUrl: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1000&q=85',
+        likes: 54
+      }
+    ];
+
+    const TIME_SLOTS = [
+      { time: '08:00', label: '08:00 • Manhã Natureza', available: true },
+      { time: '09:30', label: '09:30 • Turno Aventura', available: true },
+      { time: '11:00', label: '11:00 • Manhã Tardia', available: false },
+      { time: '14:00', label: '14:00 • Tarde Lazer', available: true },
+      { time: '15:30', label: '15:30 • Pôr do Sol / Camping', available: true }
+    ];
+
+    function generateExtendedCalendarDays() {
+      const weekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      const monthsShort = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      const result = [];
+      const startDate = new Date(2026, 11, 14); // A partir de 14/12/2026
+
+      for (let i = 0; i < 60; i++) {
+        const d = new Date(startDate);
+        d.setDate(startDate.getDate() + i);
+
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const iso = `${yyyy}-${mm}-${dd}`;
+        const dayOfWeek = d.getDay();
+
+        let status = 'Disponível';
+        if (dayOfWeek === 0 || dayOfWeek === 6) status = 'Alta Procura';
+        else if (i % 4 === 1) status = '3 grupos';
+        else if (i % 6 === 2) status = '2 grupos';
+
+        result.push({
+          date: iso,
+          weekday: weekdays[dayOfWeek],
+          day: dd,
+          month: monthsShort[d.getMonth()],
+          monthKey: `${yyyy}-${mm}`,
+          status
+        });
+      }
+      return result;
+    }
+
+    function App() {
+      const [activeView, setActiveView] = useState('portal'); // 'portal' | 'experiencias' | 'operacional'
+      const [selectedServiceId, setSelectedServiceId] = useState('combate-tiro');
+      const [selectedPackageId, setSelectedPackageId] = useState('paintball-squad');
+
+      // Estados de Agendamento & Pagamento
+      const [bookingDate, setBookingDate] = useState('2026-12-19');
+      const [weekOffset, setWeekOffset] = useState(0);
+      const [bookingTime, setBookingTime] = useState('09:30');
+      const [participantsCount, setParticipantsCount] = useState(6);
+      const [paymentOption, setPaymentOption] = useState('sinal50'); // 'sinal50' | 'integral'
+      const [clientName, setClientName] = useState('');
+      const [clientPhone, setClientPhone] = useState('');
+      const [serviceDetails, setServiceDetails] = useState('');
+      const [receiptFile, setReceiptFile] = useState(null);
+      const [receiptPreview, setReceiptPreview] = useState(null);
+
+      const [isSyncing, setIsSyncing] = useState(false);
+      const [syncStep, setSyncStep] = useState(0);
+      const [confirmedBooking, setConfirmedBooking] = useState(null);
+      const [bookingsList, setBookingsList] = useState(INITIAL_BOOKINGS);
+      const [toastMessage, setToastMessage] = useState(null);
+      const [workspaceFilter, setWorkspaceFilter] = useState('all');
+
+      // Estados do Mural de Experiências & Redes Sociais
+      const [experiences, setExperiences] = useState(INITIAL_EXPERIENCES);
+      const [expAuthor, setExpAuthor] = useState('');
+      const [expModality, setExpModality] = useState('Paintball & Airsoft');
+      const [expRating, setExpRating] = useState(5);
+      const [expCaption, setExpCaption] = useState('');
+      const [expMediaUrl, setExpMediaUrl] = useState(null);
+      const [expMediaType, setExpMediaType] = useState('image');
+      const [expMediaName, setExpMediaName] = useState('');
+
+      const extendedDays = useMemo(() => generateExtendedCalendarDays(), []);
+
+      const visibleDays = useMemo(() => {
+        const startIdx = weekOffset * 6;
+        return extendedDays.slice(startIdx, startIdx + 6);
+      }, [extendedDays, weekOffset]);
+
+      const maxWeekOffset = Math.floor((extendedDays.length - 1) / 6);
+
+      const jumpToMonth = (monthKey) => {
+        const idx = extendedDays.findIndex((d) => d.monthKey === monthKey);
+        if (idx !== -1) {
+          setWeekOffset(Math.floor(idx / 6));
+          setBookingDate(extendedDays[idx].date);
+        }
+      };
+
+      const handleDirectDateInput = (newIsoDate) => {
+        if (!newIsoDate) return;
+        setBookingDate(newIsoDate);
+        const idx = extendedDays.findIndex((d) => d.date === newIsoDate);
+        if (idx !== -1) {
+          setWeekOffset(Math.floor(idx / 6));
+        }
+      };
+
+      const currentService = useMemo(
+        () => SERVICES_DATA.find((s) => s.id === selectedServiceId) || SERVICES_DATA[0],
+        [selectedServiceId]
+      );
+
+      const currentPackage = useMemo(
+        () =>
+          currentService.packages.find((p) => p.id === selectedPackageId) ||
+          currentService.packages[0],
+        [currentService, selectedPackageId]
+      );
+
+      // Cálculo dinâmico do investimento
+      const financialSummary = useMemo(() => {
+        const isGroupFlat = currentPackage.id === 'aniversario-eco' || currentPackage.id === 'futebol-hora';
+        const total = isGroupFlat ? currentPackage.unitPrice : currentPackage.unitPrice * participantsCount;
+        const payNow = paymentOption === 'sinal50' ? total * 0.5 : total;
+        const formatBRL = (v) =>
+          v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        return {
+          total,
+          payNow,
+          totalFormatted: formatBRL(total),
+          payNowFormatted: formatBRL(payNow),
+          isGroupFlat
+        };
+      }, [currentPackage, participantsCount, paymentOption]);
+
+      const handleSelectService = (serviceId, scrollToBooking = false) => {
+        const srv = SERVICES_DATA.find((s) => s.id === serviceId);
+        setSelectedServiceId(serviceId);
+        if (srv && srv.packages.length > 0) {
+          setSelectedPackageId(srv.packages[0].id);
+        }
+        if (scrollToBooking) {
+          const el = document.getElementById('booking-hub');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      const triggerToast = (title, subtitle) => {
+        setToastMessage({ title, subtitle });
+        setTimeout(() => {
+          setToastMessage(null);
+        }, 4800);
+      };
+
+      const handleReceiptUpload = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        setReceiptFile(file);
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = () => setReceiptPreview(reader.result);
+          reader.readAsDataURL(file);
+        } else {
+          setReceiptPreview(null);
+        }
+        triggerToast(
+          'Comprovante anexado com sucesso!',
+          `Arquivo "${file.name}" pronto para validação na reserva.`
+        );
+      };
+
+      const handleCopyPix = () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(PIX_KEY);
+        }
+        triggerToast(
+          'Chave PIX Copiada!',
+          `Chave ${PIX_KEY} (Eco Parque Pocinho) copiada. Após pagar, anexe o comprovante abaixo.`
+        );
+      };
+
+      const handleConfirmBooking = (e) => {
+        e.preventDefault();
+        if (!clientName.trim() || !clientPhone.trim()) {
+          triggerToast(
+            'Dados obrigatórios pendentes',
+            'Informe seu nome completo e número de WhatsApp para concluir a reserva.'
+          );
+          return;
+        }
+
+        setIsSyncing(true);
+        setSyncStep(1);
+
+        setTimeout(() => setSyncStep(2), 500);
+        setTimeout(() => setSyncStep(3), 1050);
+        setTimeout(() => {
+          const newOrderCode = `EPP-2026-${Math.floor(420 + Math.random() * 570)}`;
+          const newRecord = {
+            id: newOrderCode,
+            clientName: clientName.trim(),
+            groupInfo: `${participantsCount} participante(s) • ${currentService.modalitiesBadge.join(', ')}`,
+            phone: clientPhone.trim(),
+            serviceId: currentService.id,
+            serviceTitle: currentService.title,
+            packageName: currentPackage.name,
+            participants: participantsCount,
+            totalPrice: financialSummary.totalFormatted,
+            paymentMethod:
+              paymentOption === 'sinal50'
+                ? `Sinal 50% (${financialSummary.payNowFormatted})`
+                : `Integral (${financialSummary.payNowFormatted})`,
+            receiptFileName: receiptFile ? receiptFile.name : 'Pendente / Enviar no WhatsApp',
+            receiptPreviewUrl: receiptPreview,
+            date: bookingDate,
+            time: bookingTime,
+            specialistName: currentService.specialist.name,
+            details: serviceDetails.trim() || 'Reserva padrão Eco Parque Pocinho',
+            status: receiptFile
+              ? 'Comprovante Anexado • Em Validação'
+              : 'Pré-Reserva • Aguardando Comprovante'
+          };
+
+          setBookingsList((prev) => [newRecord, ...prev]);
+          setConfirmedBooking(newRecord);
+          setIsSyncing(false);
+          setSyncStep(0);
+        }, 1600);
+      };
+
+      const buildWhatsAppUrl = (booking) => {
+        const message = [
+          `*ECO PARQUE POCINHO | COMPROVANTE DE RESERVA*`,
+          `Protocolo: *${booking.id}*`,
+          `------------------------------------`,
+          `*Visitante / Responsável:* ${booking.clientName}`,
+          `*WhatsApp:* ${booking.phone}`,
+          `*Experiência:* ${booking.serviceTitle}`,
+          `*Pacote:* ${booking.packageName}`,
+          `*Grupo:* ${booking.groupInfo}`,
+          `*Detalhes:* ${booking.details}`,
+          `*Data & Horário:* ${booking.date.split('-').reverse().join('/')} às ${booking.time}`,
+          `*Valor Total:* ${booking.totalPrice}`,
+          `*Modalidade Pagamento:* ${booking.paymentMethod}`,
+          `*Comprovante na Plataforma:* ${booking.receiptFileName}`,
+          `------------------------------------`,
+          `_Enviado pelo Hub Digital Eco Parque Pocinho (${INSTAGRAM_HANDLE})_`
+        ].join('\n');
+
+        return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      };
+
+      const directParkWhatsAppUrl = useMemo(() => {
+        const text = `Olá, Eco Parque Pocinho! Gostaria de tirar dúvidas e consultar disponibilidade para ${currentService.title}.`;
+        return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      }, [currentService.title]);
+
+      // Handlers do Mural de Experiências & Redes Sociais
+      const handleExperienceMediaUpload = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const objectUrl = URL.createObjectURL(file);
+        setExpMediaUrl(objectUrl);
+        setExpMediaName(file.name);
+        setExpMediaType(file.type.startsWith('video/') ? 'video' : 'image');
+      };
+
+      const handlePublishExperience = (e) => {
+        e.preventDefault();
+        if (!expAuthor.trim() || !expCaption.trim()) {
+          triggerToast(
+            'Complete seu registro',
+            'Preencha seu nome e conte como foi sua experiência no Eco Parque Pocinho.'
+          );
+          return;
+        }
+
+        const newExp = {
+          id: `EXP-${Date.now().toString().slice(-4)}`,
+          author: expAuthor.trim(),
+          modality: expModality,
+          dateLabel: new Date().toLocaleDateString('pt-BR'),
+          rating: expRating,
+          caption: expCaption.trim(),
+          mediaType: expMediaType,
+          mediaUrl:
+            expMediaUrl ||
+            'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85',
+          likes: 1
+        };
+
+        setExperiences((prev) => [newExp, ...prev]);
+        setExpAuthor('');
+        setExpCaption('');
+        setExpMediaUrl(null);
+        setExpMediaName('');
+        triggerToast(
+          'Experiência publicada no Mural do Parque!',
+          'Use os botões Instagram ou Facebook no card para compartilhar nas suas redes.'
+        );
+      };
+
+      const shareToSocial = (platform, exp) => {
+        const shareText = `Experiência incrível no Eco Parque Pocinho (${INSTAGRAM_HANDLE}) — ${exp.modality}! "${exp.caption}" #EcoParquePocinho #AventuraNaNatureza`;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(shareText);
+        }
+
+        if (platform === 'instagram') {
+          triggerToast(
+            'Legenda & Hashtags copiadas para o Instagram!',
+            `Abrindo ${INSTAGRAM_HANDLE} — cole a legenda na sua publicação ou Story!`
+          );
+          window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
+        } else {
+          const fbUrl = `${FACEBOOK_SHARE_BASE}?u=${encodeURIComponent(INSTAGRAM_URL)}&quote=${encodeURIComponent(shareText)}`;
+          window.open(fbUrl, '_blank', 'noopener,noreferrer');
+        }
+      };
+
+      const filteredBookings = useMemo(() => {
+        if (workspaceFilter === 'all') return bookingsList;
+        return bookingsList.filter((b) => b.serviceId === workspaceFilter);
+      }, [bookingsList, workspaceFilter]);
+
+      return (
+        <div className="min-h-screen bg-[#08100C] text-[#F4F7F4] font-sans-clean selection:bg-[#A3E635] selection:text-[#08100C] overflow-x-hidden">
+          {/* BOTÃO FLUTUANTE WHATSAPP OFICIAL (81 98720-0829) */}
+          <a
+            href={directParkWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar com Eco Parque Pocinho no WhatsApp"
+            className="fixed bottom-6 right-6 z-40 group flex items-center gap-3 bg-[#0E1B14] hover:bg-[#14291E] border border-[#25D366]/55 px-4 py-3 rounded-full shadow-2xl shadow-black/70 transition-all"
+          >
+            <span className="w-9 h-9 rounded-full bg-[#25D366] text-[#05180C] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+              <LucideIcon name="MessageCircle" className="w-5 h-5" />
+            </span>
+            <div className="hidden sm:block pr-1 text-left">
+              <span className="block text-[10px] uppercase tracking-widest text-[#A3E635] font-bold">
+                Central WhatsApp
+              </span>
+              <span className="block text-xs font-semibold text-white">
+                {OFFICIAL_WHATSAPP_DISPLAY}
+              </span>
+            </div>
+          </a>
+
+          {/* TOAST NOTIFICAÇÃO */}
+          {toastMessage && (
+            <div className="fixed bottom-24 right-6 z-50 max-w-md bg-[#112018] border border-[#A3E635]/50 shadow-2xl rounded-2xl p-4 flex items-start gap-3">
+              <div className="w-9 h-9 rounded-full bg-[#A3E635]/15 border border-[#A3E635]/40 flex items-center justify-center shrink-0 text-[#A3E635]">
+                <LucideIcon name="BellRing" className="w-4 h-4" />
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-white">{toastMessage.title}</p>
+                <p className="text-xs text-neutral-300 mt-0.5 leading-relaxed">{toastMessage.subtitle}</p>
+              </div>
+              <button
+                onClick={() => setToastMessage(null)}
+                className="text-neutral-400 hover:text-white p-1"
+                aria-label="Fechar aviso"
+              >
+                <LucideIcon name="X" className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
+          {/* HEADER */}
+          <header className="sticky top-0 z-40 glass-panel border-b border-white/10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+              <div
+                onClick={() => setActiveView('portal')}
+                className="flex items-center gap-3.5 cursor-pointer group"
+              >
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#FDE047] via-[#84CC16] to-[#065F46] p-[1.5px] shadow-lg shadow-[#84CC16]/15">
+                  <div className="w-full h-full bg-[#09140E] rounded-[10px] flex items-center justify-center text-[#A3E635]">
+                    <LucideIcon name="Trees" className="w-6 h-6" />
+                  </div>
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-serif-nature text-lg sm:text-xl font-bold tracking-wide text-white">
+                      ECO PARQUE POCINHO
+                    </span>
+                    <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30">
+                      Aventura & Natureza
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <p className="text-[11px] text-neutral-400 tracking-wider uppercase">
+                      Lazer, Esporte & Ecoturismo • {INSTAGRAM_HANDLE}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center bg-[#060C09] p-1 rounded-xl border border-white/10">
+                <button
+                  onClick={() => setActiveView('portal')}
+                  className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
+                    activeView === 'portal'
+                      ? 'bg-[#A3E635] text-[#08100C] font-bold shadow-md'
+                      : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  <LucideIcon name="Compass" className="w-4 h-4" />
+                  <span>Agendar & Pagar</span>
+                </button>
+
+                <button
+                  onClick={() => setActiveView('experiencias')}
+                  className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
+                    activeView === 'experiencias'
+                      ? 'bg-[#FDE047] text-[#08100C] font-bold shadow-md'
+                      : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  <LucideIcon name="Camera" className="w-4 h-4" />
+                  <span className="hidden sm:inline">Mural & Social</span>
+                  <span className="sm:hidden">Mural</span>
+                </button>
+
+                <button
+                  onClick={() => setActiveView('operacional')}
+                  className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-2 ${
+                    activeView === 'operacional'
+                      ? 'bg-emerald-900/80 text-emerald-300 border border-emerald-400/30 font-semibold shadow-md'
+                      : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  <LucideIcon name="Layers" className="w-4 h-4" />
+                  <span className="hidden md:inline">Gestão & Comprovantes</span>
+                  <span className="md:hidden">Gestão</span>
+                  <span className="px-1.5 py-0.2 text-[10px] rounded-full bg-emerald-500/20 text-emerald-300">
+                    {bookingsList.length}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {/* VISÃO 1: PORTAL DE RESERVAS, PAGAMENTO & COMPROVANTE */}
+          {activeView === 'portal' && (
+            <main>
+              {/* HERO SECTION */}
+              <section className="relative overflow-hidden border-b border-white/10">
+                <div className="absolute inset-0 z-0">
+                  <img
+                    src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2000&q=85"
+                    alt="Mata nativa e natureza do Eco Parque Pocinho"
+                    className="w-full h-full object-cover opacity-35 scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#08100C] via-[#08100C]/90 to-[#08100C]/55" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08100C] via-transparent to-transparent" />
+                </div>
+
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+                  <div className="max-w-3xl">
+                    <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#12261B]/90 border border-[#A3E635]/35 text-xs text-[#D9F99D] mb-6">
+                      <LucideIcon name="ShieldCheck" className="w-4 h-4 text-[#A3E635]" />
+                      <span>Estrutura Segura e Monitorada • Diversão para Todas as Idades</span>
+                    </div>
+
+                    <h1 className="font-serif-nature text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.12] tracking-tight">
+                      Aventura, lazer e diversão{' '}
+                      <span className="eco-gradient-text italic">em meio à natureza!</span>
+                    </h1>
+
+                    <p className="mt-6 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl font-light">
+                      Consulte nossa agenda em tempo real, reserve <strong className="text-white">Paintball, Airsoft, Gel Blaster, Carabina, Trilhas, Observação de Pássaros, Pescaria, Infláveis, Recreação, Campo de Futebol e Camping</strong>, efetue o pagamento e envie o comprovante diretamente pela plataforma.
+                    </p>
+
+                    <div className="mt-9 flex flex-wrap items-center gap-4">
+                      <a
+                        href="#booking-hub"
+                        className="px-7 py-4 rounded-xl bg-gradient-to-r from-[#A3E635] to-[#65A30D] text-[#08100C] font-bold text-sm sm:text-base shadow-xl shadow-[#A3E635]/20 hover:brightness-110 transition-all flex items-center gap-2.5"
+                      >
+                        <span>Consultar Agenda & Reservar</span>
+                        <LucideIcon name="ArrowRight" className="w-4 h-4" />
+                      </a>
+
+                      <button
+                        onClick={() => setActiveView('experiencias')}
+                        className="px-6 py-4 rounded-xl bg-[#FDE047]/15 hover:bg-[#FDE047]/25 text-[#FDE047] border border-[#FDE047]/40 text-sm sm:text-base font-semibold transition-all flex items-center gap-2.5"
+                      >
+                        <LucideIcon name="Camera" className="w-4 h-4" />
+                        <span>Registrar Experiência & Redes</span>
+                      </button>
+                    </div>
+
+                    {/* 11 Modalidades Tag Cloud */}
+                    <div className="mt-10 pt-8 border-t border-white/10">
+                      <p className="text-[11px] uppercase tracking-widest text-neutral-400 mb-3 font-semibold">
+                        11 Modalidades Oficiais do Portfólio Eco Parque Pocinho:
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {[
+                          'Paintball',
+                          'Airsoft',
+                          'Gel Blaster',
+                          'Carabina',
+                          'Infláveis',
+                          'Recreação',
+                          'Trilhas',
+                          'Observação de Pássaros',
+                          'Camping',
+                          'Campo de Futebol',
+                          'Pescaria'
+                        ].map((mod) => (
+                          <span
+                            key={mod}
+                            className="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-xs text-neutral-200 flex items-center gap-1.5"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#A3E635]" />
+                            {mod}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* CATÁLOGO DOS 4 PILARES */}
+              <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#A3E635]">
+                      Portfólio Multisserviços
+                    </span>
+                    <h2 className="font-serif-nature text-3xl sm:text-4xl font-bold text-white mt-2">
+                      Experiências Únicas e Memoráveis
+                    </h2>
+                  </div>
+                  <p className="text-sm text-neutral-400 max-w-md">
+                    Selecione uma das 4 frentes de atividades abaixo para visualizar pacotes, disponibilidade na agenda e link direto de pagamento.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {SERVICES_DATA.map((service) => {
+                    const isSelected = service.id === selectedServiceId;
+
+                    return (
+                      <div
+                        key={service.id}
+                        onClick={() => handleSelectService(service.id, false)}
+                        className={`group rounded-3xl overflow-hidden border transition-all duration-300 cursor-pointer flex flex-col justify-between bg-[#0E1913] ${
+                          isSelected
+                            ? 'border-[#A3E635] shadow-2xl shadow-[#A3E635]/10'
+                            : 'border-white/10 hover:border-white/25'
+                        }`}
+                      >
+                        <div>
+                          <div className="relative h-64 overflow-hidden">
+                            <img
+                              src={service.heroImage}
+                              alt={service.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#0E1913] via-[#0E1913]/35 to-transparent" />
+
+                            <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#08100C]/85 backdrop-blur-md border border-white/15 text-xs text-neutral-200">
+                              <LucideIcon name={service.iconName} className="w-3.5 h-3.5 text-[#A3E635]" />
+                              <span>{service.category}</span>
+                            </div>
+
+                            {isSelected && (
+                              <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#A3E635] text-[#08100C] text-xs font-bold">
+                                Selecionado na Agenda
+                              </div>
+                            )}
+
+                            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-1.5">
+                              {service.modalitiesBadge.map((m) => (
+                                <span
+                                  key={m}
+                                  className="px-2.5 py-1 rounded-lg bg-[#08100C]/90 border border-[#A3E635]/40 text-[11px] font-semibold text-[#D9F99D]"
+                                >
+                                  {m}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-6 sm:p-7">
+                            <h3 className="font-serif-nature text-2xl font-bold text-white">
+                              {service.title}
+                            </h3>
+                            <p className="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+                              {service.fullDesc}
+                            </p>
+
+                            <div className="mt-4 flex flex-wrap gap-2">
+                              {service.specialist.certifications.map((cert, idx) => (
+                                <span
+                                  key={idx}
+                                  className="text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-neutral-300 border border-white/10"
+                                >
+                                  ✓ {cert}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-white/10 flex items-center justify-between gap-4">
+                          <div>
+                            <span className="text-[11px] uppercase tracking-wider text-neutral-400 block">
+                              A partir de
+                            </span>
+                            <span className="text-lg font-bold text-[#FDE047]">
+                              {service.packages[0].priceLabel}
+                            </span>
+                          </div>
+
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleSelectService(service.id, true);
+                            }}
+                            className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-[#A3E635] text-white hover:text-[#08100C] text-xs sm:text-sm font-bold transition-all flex items-center gap-2"
+                          >
+                            <span>Consultar Agenda & Reservar</span>
+                            <LucideIcon name="ChevronRight" className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* BOOKING HUB + PAGAMENTO + UPLOAD DE COMPROVANTE */}
+              <section
+                id="booking-hub"
+                className="py-20 bg-[#060C09] border-t border-b border-white/10 relative"
+              >
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="max-w-3xl mb-12">
+                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#A3E635] mb-2">
+                      <LucideIcon name="Calendar" className="w-4 h-4" />
+                      <span>Central de Agendamento, Pagamento & Comprovante</span>
+                    </div>
+                    <h2 className="font-serif-nature text-3xl sm:text-4xl font-bold text-white">
+                      Reserve seu Dia de Aventura
+                    </h2>
+                    <p className="text-sm sm:text-base text-neutral-400 mt-2">
+                      Consulte a agenda de 60 dias, gere o link de pagamento ou PIX, anexe seu comprovante e envie diretamente para o WhatsApp oficial <strong className="text-white">{OFFICIAL_WHATSAPP_DISPLAY}</strong>.
+                    </p>
+                  </div>
+
+                  {/* Abas de Seleção Rápida */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+                    {SERVICES_DATA.map((srv) => {
+                      const active = srv.id === selectedServiceId;
+                      return (
+                        <button
+                          key={srv.id}
+                          onClick={() => handleSelectService(srv.id, false)}
+                          className={`p-4 rounded-2xl border text-left transition-all flex items-center gap-3.5 ${
+                            active
+                              ? 'bg-[#122219] border-[#A3E635] shadow-lg shadow-[#A3E635]/10'
+                              : 'bg-[#0C1510] border-white/10 hover:border-white/25 opacity-75 hover:opacity-100'
+                          }`}
+                        >
+                          <div
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                              active
+                                ? 'bg-[#A3E635] text-[#08100C]'
+                                : 'bg-white/5 text-neutral-300'
+                            }`}
+                          >
+                            <LucideIcon name={srv.iconName} className="w-5 h-5" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[11px] text-neutral-400 truncate">
+                              {srv.modalitiesBadge.join(' • ')}
+                            </p>
+                            <p className="text-sm font-bold text-white truncate">{srv.title}</p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    {/* FORMULÁRIO COMPLETO */}
+                    <form
+                      onSubmit={handleConfirmBooking}
+                      className="lg:col-span-7 bg-[#0E1913] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-8"
+                    >
+                      {/* Passo 1: Pacote & Participantes */}
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <label className="text-xs font-bold uppercase tracking-widest text-[#A3E635]">
+                            1. Escolha a Experiência & Tamanho do Grupo
+                          </label>
+                          <span className="text-xs text-neutral-400">Valores transparentes</span>
+                        </div>
+
+                        <div className="space-y-3">
+                          {currentService.packages.map((pkg) => {
+                            const isPkgSelected = pkg.id === currentPackage.id;
+                            return (
+                              <div
+                                key={pkg.id}
+                                onClick={() => setSelectedPackageId(pkg.id)}
+                                className={`p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all ${
+                                  isPkgSelected
+                                    ? 'bg-[#14261C] border-[#A3E635] shadow-md'
+                                    : 'bg-[#09120D] border-white/10 hover:border-white/25'
+                                }`}
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <div className="flex items-center gap-3">
+                                    <div
+                                      className={`w-5 h-5 rounded-full border flex items-center justify-center ${
+                                        isPkgSelected
+                                          ? 'border-[#A3E635] bg-[#A3E635]'
+                                          : 'border-neutral-600'
+                                      }`}
+                                    >
+                                      {isPkgSelected && (
+                                        <LucideIcon name="Check" className="w-3 h-3 text-[#08100C]" />
+                                      )}
+                                    </div>
+                                    <div>
+                                      <h4 className="text-base font-bold text-white">{pkg.name}</h4>
+                                      <span className="text-xs text-neutral-400 flex items-center gap-1.5 mt-0.5">
+                                        <LucideIcon name="Clock" className="w-3.5 h-3.5 text-[#A3E635]" />
+                                        Duração: {pkg.duration}
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <span className="text-lg font-bold text-[#FDE047]">{pkg.priceLabel}</span>
+                                </div>
+
+                                <ul className="mt-3.5 pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                  {pkg.includes.map((item, i) => (
+                                    <li
+                                      key={i}
+                                      className="text-xs text-neutral-300 flex items-start gap-2"
+                                    >
+                                      <LucideIcon name="CheckCircle2" className="w-3.5 h-3.5 text-[#A3E635] mt-0.5" />
+                                      <span>{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {!financialSummary.isGroupFlat && (
+                          <div className="mt-4 p-4 rounded-2xl bg-[#09120D] border border-white/10 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                              <span className="text-xs font-bold text-white block">
+                                Quantidade de Participantes
+                              </span>
+                              <span className="text-[11px] text-neutral-400">
+                                Ajuste o número de pessoas para cálculo automático da reserva
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <button
+                                type="button"
+                                onClick={() => setParticipantsCount((c) => Math.max(1, c - 1))}
+                                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center"
+                              >
+                                -
+                              </button>
+                              <span className="w-10 text-center font-serif-nature text-xl font-bold text-[#A3E635]">
+                                {participantsCount}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => setParticipantsCount((c) => Math.min(80, c + 1))}
+                                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center"
+                              >
+                                +
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Passo 2: Consulta de Agenda (60 Dias) */}
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <label className="text-xs font-bold uppercase tracking-widest text-[#A3E635]">
+                            2. Consulta de Agenda & Horário
+                          </label>
+                          <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            Agenda do Parque sincronizada
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#08100C] p-2.5 rounded-xl border border-white/10 mb-3">
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => jumpToMonth('2026-12')}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                                bookingDate.startsWith('2026-12')
+                                  ? 'bg-[#A3E635]/20 text-[#A3E635] border border-[#A3E635]/40'
+                                  : 'text-neutral-400 hover:text-white bg-white/5'
+                              }`}
+                            >
+                              Dez/2026
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => jumpToMonth('2027-01')}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                                bookingDate.startsWith('2027-01')
+                                  ? 'bg-[#A3E635]/20 text-[#A3E635] border border-[#A3E635]/40'
+                                  : 'text-neutral-400 hover:text-white bg-white/5'
+                              }`}
+                            >
+                              Jan/2027
+                            </button>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="date"
+                              value={bookingDate}
+                              min="2026-12-14"
+                              onChange={(e) => handleDirectDateInput(e.target.value)}
+                              className="px-2.5 py-1 rounded-lg bg-[#112018] border border-white/15 text-xs text-white focus:outline-none focus:border-[#A3E635]"
+                            />
+
+                            <div className="flex items-center gap-1 pl-1 border-l border-white/10">
+                              <button
+                                type="button"
+                                disabled={weekOffset === 0}
+                                onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
+                                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white disabled:opacity-30"
+                              >
+                                <LucideIcon name="ChevronLeft" className="w-4 h-4" />
+                              </button>
+                              <span className="text-[11px] text-neutral-400 px-1 font-mono">
+                                {weekOffset + 1}/{maxWeekOffset + 1}
+                              </span>
+                              <button
+                                type="button"
+                                disabled={weekOffset >= maxWeekOffset}
+                                onClick={() => setWeekOffset((w) => Math.min(maxWeekOffset, w + 1))}
+                                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white disabled:opacity-30"
+                              >
+                                <LucideIcon name="ChevronRight" className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-5">
+                          {visibleDays.map((d) => {
+                            const selected = bookingDate === d.date;
+                            return (
+                              <button
+                                type="button"
+                                key={d.date}
+                                onClick={() => setBookingDate(d.date)}
+                                className={`p-3 rounded-xl border text-center transition-all ${
+                                  selected
+                                    ? 'bg-[#A3E635] text-[#08100C] border-[#A3E635] font-bold shadow-lg'
+                                    : 'bg-[#09120D] text-white border-white/10 hover:border-white/30'
+                                }`}
+                              >
+                                <span
+                                  className={`block text-[10px] uppercase ${
+                                    selected ? 'text-[#08100C]/80' : 'text-neutral-400'
+                                  }`}
+                                >
+                                  {d.weekday}
+                                </span>
+                                <span className="block text-lg font-serif-nature font-bold my-0.5">
+                                  {d.day} {d.month}
+                                </span>
+                                <span
+                                  className={`block text-[10px] truncate ${
+                                    selected
+                                      ? 'text-[#08100C] font-semibold'
+                                      : d.status === 'Alta Procura'
+                                      ? 'text-[#FDE047]'
+                                      : 'text-emerald-400'
+                                  }`}
+                                >
+                                  {d.status}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                          {TIME_SLOTS.map((slot) => {
+                            const isTimeSelected = bookingTime === slot.time;
+                            return (
+                              <button
+                                type="button"
+                                disabled={!slot.available}
+                                key={slot.time}
+                                onClick={() => setBookingTime(slot.time)}
+                                className={`py-3 px-3 rounded-xl border text-xs font-medium transition-all flex items-center justify-center gap-2 ${
+                                  !slot.available
+                                    ? 'bg-[#060C09] border-white/5 text-neutral-600 cursor-not-allowed line-through'
+                                    : isTimeSelected
+                                    ? 'bg-[#143022] border-[#A3E635] text-[#D9F99D] font-bold'
+                                    : 'bg-[#09120D] border-white/10 text-neutral-300 hover:border-white/30'
+                                }`}
+                              >
+                                <LucideIcon name="Clock" className="w-3.5 h-3.5" />
+                                <span>{slot.available ? slot.label : `${slot.time} • Lotado`}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Passo 3: Dados do Responsável */}
+                      <div className="space-y-4 pt-4 border-t border-white/10">
+                        <label className="block text-xs font-bold uppercase tracking-widest text-[#A3E635]">
+                          3. Identificação do Responsável pela Reserva
+                        </label>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-xs text-neutral-400 mb-1.5">
+                              Nome Completo *
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={clientName}
+                              onChange={(e) => setClientName(e.target.value)}
+                              placeholder="Ex: Carlos Eduardo Santos"
+                              className="w-full px-4 py-3 rounded-xl bg-[#08100C] border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#A3E635]"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs text-neutral-400 mb-1.5">
+                              Seu WhatsApp *
+                            </label>
+                            <input
+                              type="tel"
+                              required
+                              value={clientPhone}
+                              onChange={(e) => setClientPhone(e.target.value)}
+                              placeholder="Ex: (81) 99999-0000"
+                              className="w-full px-4 py-3 rounded-xl bg-[#08100C] border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#A3E635]"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs text-neutral-400 mb-1.5">
+                            {currentService.extraFieldLabel}
+                          </label>
+                          <input
+                            type="text"
+                            value={serviceDetails}
+                            onChange={(e) => setServiceDetails(e.target.value)}
+                            placeholder={currentService.extraFieldPlaceholder}
+                            className="w-full px-4 py-3 rounded-xl bg-[#08100C] border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#A3E635]"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Passo 4: Pagamento da Reserva + Envio de Comprovante */}
+                      <div className="space-y-4 pt-4 border-t border-white/10">
+                        <div className="flex items-center justify-between">
+                          <label className="text-xs font-bold uppercase tracking-widest text-[#FDE047]">
+                            4. Pagamento da Reserva & Envio de Comprovante
+                          </label>
+                          <span className="text-[11px] text-emerald-400 font-semibold">
+                            PIX ou Link Cartão
+                          </span>
+                        </div>
+
+                        {/* Escolha Sinal 50% ou Integral */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setPaymentOption('sinal50')}
+                            className={`p-3.5 rounded-xl border text-left transition-all ${
+                              paymentOption === 'sinal50'
+                                ? 'bg-[#15291E] border-[#FDE047] text-white'
+                                : 'bg-[#08100C] border-white/10 text-neutral-400'
+                            }`}
+                          >
+                            <span className="text-xs font-bold block text-[#FDE047]">
+                              Sinal de Reserva (50%)
+                            </span>
+                            <span className="text-base font-bold text-white">
+                              {financialSummary.payNowFormatted}
+                            </span>
+                            <span className="block text-[11px] text-neutral-400 mt-0.5">
+                              Restante no check-in do parque
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setPaymentOption('integral')}
+                            className={`p-3.5 rounded-xl border text-left transition-all ${
+                              paymentOption === 'integral'
+                                ? 'bg-[#15291E] border-[#FDE047] text-white'
+                                : 'bg-[#08100C] border-white/10 text-neutral-400'
+                            }`}
+                          >
+                            <span className="text-xs font-bold block text-[#A3E635]">
+                              Pagamento Integral (100%)
+                            </span>
+                            <span className="text-base font-bold text-white">
+                              {financialSummary.totalFormatted}
+                            </span>
+                            <span className="block text-[11px] text-neutral-400 mt-0.5">
+                              Check-in expresso sem fila
+                            </span>
+                          </button>
+                        </div>
+
+                        {/* Botões de Link de Pagamento e PIX */}
+                        <div className="p-4 rounded-2xl bg-[#08100C] border border-[#FDE047]/30 space-y-3">
+                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                            <div>
+                              <p className="text-xs font-bold text-white">
+                                Link Oficial de Pagamento Eco Parque Pocinho
+                              </p>
+                              <p className="text-[11px] text-neutral-400">
+                                Valor a pagar agora: <strong className="text-[#FDE047]">{financialSummary.payNowFormatted}</strong>
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                              <a
+                                href={`${PAYMENT_PORTAL_URL}?valor=${financialSummary.payNow}&servico=${currentService.id}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-4 py-2.5 rounded-xl bg-[#FDE047] hover:bg-[#facc15] text-[#08100C] font-bold text-xs flex items-center gap-1.5 transition-all"
+                              >
+                                <LucideIcon name="CreditCard" className="w-4 h-4" />
+                                <span>Abrir Link de Pagamento</span>
+                                <LucideIcon name="ExternalLink" className="w-3.5 h-3.5" />
+                              </a>
+
+                              <button
+                                type="button"
+                                onClick={handleCopyPix}
+                                className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs flex items-center gap-1.5 transition-all"
+                              >
+                                <LucideIcon name="Copy" className="w-3.5 h-3.5 text-[#A3E635]" />
+                                <span>Copiar PIX ({PIX_KEY})</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Upload do Comprovante na Plataforma */}
+                          <div className="pt-3 border-t border-white/10">
+                            <label className="block text-xs font-semibold text-neutral-200 mb-2">
+                              Anexar Comprovante de Pagamento (Imagem ou PDF):
+                            </label>
+                            <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-dashed border-[#A3E635]/50 bg-[#0E1913] hover:bg-[#13221A] cursor-pointer transition-all">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <div className="w-9 h-9 rounded-lg bg-[#A3E635]/15 text-[#A3E635] flex items-center justify-center shrink-0">
+                                  <LucideIcon name="UploadCloud" className="w-5 h-5" />
+                                </div>
+                                <div className="min-w-0">
+                                  <p className="text-xs font-semibold text-white truncate">
+                                    {receiptFile
+                                      ? `Comprovante anexado: ${receiptFile.name}`
+                                      : 'Clique para enviar o comprovante pela plataforma'}
+                                  </p>
+                                  <p className="text-[11px] text-neutral-400">
+                                    Formatos aceitos: JPG, PNG ou PDF (validação imediata)
+                                  </p>
+                                </div>
+                              </div>
+                              <span className="px-3 py-1.5 rounded-lg bg-[#A3E635] text-[#08100C] text-xs font-bold shrink-0">
+                                {receiptFile ? 'Alterar' : 'Anexar'}
+                              </span>
+                              <input
+                                type="file"
+                                accept="image/*,.pdf"
+                                onChange={handleReceiptUpload}
+                                className="hidden"
+                              />
+                            </label>
+
+                            {receiptPreview && (
+                              <div className="mt-3 flex items-center gap-3 p-2.5 rounded-xl bg-[#0E1913] border border-emerald-500/30">
+                                <img
+                                  src={receiptPreview}
+                                  alt="Prévia do comprovante"
+                                  className="w-12 h-12 rounded-lg object-cover border border-white/15"
+                                />
+                                <div className="text-xs">
+                                  <p className="text-emerald-400 font-semibold">
+                                    ✓ Pré-visualização do comprovante carregada
+                                  </p>
+                                  <p className="text-neutral-400 text-[11px]">
+                                    Será vinculado ao seu protocolo de reserva.
+                                  </p>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={isSyncing}
+                        className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#A3E635] via-[#84CC16] to-[#65A30D] text-[#08100C] font-bold text-base shadow-xl shadow-[#A3E635]/20 hover:brightness-110 transition-all flex items-center justify-center gap-3 disabled:opacity-70"
+                      >
+                        {isSyncing ? (
+                          <>
+                            <LucideIcon name="RefreshCw" className="w-5 h-5 animate-spin" />
+                            <span>
+                              {syncStep === 1 && 'Verificando disponibilidade na agenda...'}
+                              {syncStep === 2 && 'Registrando comprovante e protocolo...'}
+                              {syncStep === 3 && 'Gerando Voucher WhatsApp Eco Parque...'}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <LucideIcon name="ShieldCheck" className="w-5 h-5" />
+                            <span>Confirmar Reserva & Enviar Voucher WhatsApp</span>
+                          </>
+                        )}
+                      </button>
+                    </form>
+
+                    {/* COLUNA DIREITA: RESUMO + INFORMAÇÕES OFICIAIS */}
+                    <div className="lg:col-span-5 space-y-6">
+                      <div className="bg-[#0E1913] border border-white/10 rounded-3xl overflow-hidden">
+                        <div className="relative h-52">
+                          <img
+                            src={currentService.specialist.actionImage}
+                            alt={currentService.title}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1913] via-[#0E1913]/35 to-transparent" />
+                          <div className="absolute bottom-4 left-5 right-5 flex items-center gap-3.5">
+                            <img
+                              src={currentService.specialist.avatar}
+                              alt={currentService.specialist.name}
+                              className="w-14 h-14 rounded-2xl object-cover border-2 border-[#A3E635]"
+                            />
+                            <div>
+                              <span className="text-[10px] uppercase tracking-widest text-[#A3E635] font-bold">
+                                Monitoria Especializada
+                              </span>
+                              <h4 className="text-base font-bold text-white">
+                                {currentService.specialist.name}
+                              </h4>
+                              <p className="text-xs text-neutral-300">{currentService.specialist.role}</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-6 space-y-4">
+                          <div className="flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-[#08100C] border border-white/10">
+                            <span className="text-neutral-400">WhatsApp Oficial do Parque:</span>
+                            <span className="font-mono text-[#A3E635] font-bold">
+                              {OFFICIAL_WHATSAPP_DISPLAY}
+                            </span>
+                          </div>
+
+                          <div className="space-y-2.5 pt-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-neutral-400">Experiência:</span>
+                              <span className="text-white font-semibold text-right">
+                                {currentService.title}
+                              </span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-neutral-400">Pacote:</span>
+                              <span className="text-white font-medium text-right">
+                                {currentPackage.name}
+                              </span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-neutral-400">Data & Horário:</span>
+                              <span className="text-[#A3E635] font-bold">
+                                {bookingDate.split('-').reverse().join('/')} às {bookingTime}
+                              </span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-neutral-400">Total Estimado:</span>
+                              <span className="text-white font-semibold">
+                                {financialSummary.totalFormatted}
+                              </span>
+                            </div>
+                            <div className="pt-3 border-t border-white/10 flex justify-between items-baseline">
+                              <span className="text-sm text-neutral-300">
+                                {paymentOption === 'sinal50' ? 'Sinal 50% (Hoje):' : 'Pagamento Integral:'}
+                              </span>
+                              <span className="font-serif-nature text-2xl font-bold text-[#FDE047]">
+                                {financialSummary.payNowFormatted}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Card Diferenciais do Parque */}
+                      <div className="bg-gradient-to-br from-[#12261B] to-[#0B1711] border border-[#A3E635]/25 rounded-3xl p-6 space-y-4">
+                        <h4 className="text-sm font-bold uppercase tracking-wider text-[#A3E635] flex items-center gap-2">
+                          <LucideIcon name="Sparkles" className="w-4 h-4" />
+                          <span>Diferenciais Eco Parque Pocinho</span>
+                        </h4>
+
+                        <div className="space-y-3 text-xs text-neutral-200">
+                          <div className="flex items-start gap-3">
+                            <LucideIcon name="Trees" className="w-4 h-4 text-[#A3E635] mt-0.5" />
+                            <p>
+                              <strong className="text-white">Contato com a Natureza:</strong> Mata nativa preservada, trilhas ecológicas, lago para pescaria e área verde ampla.
+                            </p>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <LucideIcon name="ShieldCheck" className="w-4 h-4 text-[#FDE047] mt-0.5" />
+                            <p>
+                              <strong className="text-white">Estrutura Segura e Monitorada:</strong> Instrutores treinados, equipamentos revisados e ambiente familiar.
+                            </p>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <LucideIcon name="Share2" className="w-4 h-4 text-emerald-400 mt-0.5" />
+                            <p>
+                              <strong className="text-white">Mural de Memórias Social:</strong> Após sua visita, publique fotos, vídeos e depoimentos direto no Instagram e Facebook pela plataforma.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </main>
+          )}
+
+          {/* VISÃO 2: MURAL DE EXPERIÊNCIAS (FOTOS, VÍDEOS, DEPOIMENTOS + INSTAGRAM & FACEBOOK) */}
+          {activeView === 'experiencias' && (
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/10">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDE047]/15 border border-[#FDE047]/35 text-[#FDE047] text-xs font-bold mb-2">
+                    <LucideIcon name="Camera" className="w-3.5 h-3.5" />
+                    <span>Comunidade {INSTAGRAM_HANDLE} • Memórias & Redes Sociais</span>
+                  </div>
+                  <h1 className="font-serif-nature text-3xl sm:text-4xl font-bold text-white">
+                    Registre sua Experiência no Eco Parque
+                  </h1>
+                  <p className="text-sm text-neutral-400 mt-1 max-w-2xl">
+                    Vivenciou um dia incrível conosco? Publique suas fotos, vídeos e depoimento no mural oficial e compartilhe com um clique no <strong className="text-white">Instagram</strong> e <strong className="text-white">Facebook</strong>.
+                  </p>
+                </div>
+
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start lg:self-auto px-5 py-3 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-amber-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg hover:brightness-110 transition-all"
+                >
+                  <LucideIcon name="Instagram" className="w-4 h-4" />
+                  <span>Seguir {INSTAGRAM_HANDLE}</span>
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-10 items-start">
+                {/* Formulário de Registro de Experiência */}
+                <form
+                  onSubmit={handlePublishExperience}
+                  className="lg:col-span-5 bg-[#0E1913] border border-white/10 rounded-3xl p-6 sm:p-7 space-y-5"
+                >
+                  <h3 className="font-serif-nature text-xl font-bold text-white flex items-center gap-2">
+                    <LucideIcon name="Sparkles" className="w-5 h-5 text-[#FDE047]" />
+                    <span>Nova Publicação de Visitante</span>
+                  </h3>
+
+                  <div>
+                    <label className="block text-xs text-neutral-400 mb-1.5">
+                      Seu Nome ou Nome do Grupo *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={expAuthor}
+                      onChange={(e) => setExpAuthor(e.target.value)}
+                      placeholder="Ex: Mariana & Família"
+                      className="w-full px-4 py-3 rounded-xl bg-[#08100C] border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#A3E635]"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs text-neutral-400 mb-1.5">
+                        Atividade Vivenciada
+                      </label>
+                      <select
+                        value={expModality}
+                        onChange={(e) => setExpModality(e.target.value)}
+                        className="w-full px-3.5 py-3 rounded-xl bg-[#08100C] border border-white/15 text-xs text-white focus:outline-none focus:border-[#A3E635]"
+                      >
+                        <option value="Paintball & Airsoft">Paintball & Airsoft</option>
+                        <option value="Gel Blaster & Carabina">Gel Blaster & Carabina</option>
+                        <option value="Trilhas & Observação de Pássaros">Trilhas & Observação de Pássaros</option>
+                        <option value="Pescaria Esportiva">Pescaria Esportiva</option>
+                        <option value="Infláveis & Recreação">Infláveis & Recreação</option>
+                        <option value="Camping & Campo de Futebol">Camping & Campo de Futebol</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-neutral-400 mb-1.5">
+                        Avaliação da Experiência
+                      </label>
+                      <div className="flex items-center gap-1.5 h-[42px] px-3 rounded-xl bg-[#08100C] border border-white/15">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <button
+                            key={star}
+                            type="button"
+                            onClick={() => setExpRating(star)}
+                            className={`p-1 transition-transform hover:scale-110 ${
+                              star <= expRating ? 'text-[#FDE047]' : 'text-neutral-600'
+                            }`}
+                          >
+                            <LucideIcon name="Star" className="w-4 h-4" />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Upload de Foto ou Vídeo */}
+                  <div>
+                    <label className="block text-xs text-neutral-400 mb-1.5">
+                      Anexar Foto ou Vídeo do seu dia no Parque
+                    </label>
+                    <label className="flex flex-col items-center justify-center p-5 rounded-2xl border border-dashed border-[#FDE047]/50 bg-[#08100C] hover:bg-[#101C15] cursor-pointer transition-all text-center">
+                      <div className="w-10 h-10 rounded-full bg-[#FDE047]/15 text-[#FDE047] flex items-center justify-center mb-2">
+                        <LucideIcon name="Video" className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-bold text-white">
+                        {expMediaName ? expMediaName : 'Selecionar Foto ou Vídeo (MP4, MOV, JPG, PNG)'}
+                      </span>
+                      <span className="text-[11px] text-neutral-400 mt-1">
+                        Publique no mural e compartilhe no Instagram e Facebook
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*,video/*"
+                        onChange={handleExperienceMediaUpload}
+                        className="hidden"
+                      />
+                    </label>
+
+                    {expMediaUrl && (
+                      <div className="mt-3 rounded-2xl overflow-hidden border border-white/15 bg-black">
+                        {expMediaType === 'video' ? (
+                          <video src={expMediaUrl} controls className="w-full max-h-48 object-cover" />
+                        ) : (
+                          <img src={expMediaUrl} alt="Prévia" className="w-full max-h-48 object-cover" />
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-xs text-neutral-400 mb-1.5">
+                      Seu Depoimento *
+                    </label>
+                    <textarea
+                      rows="3"
+                      required
+                      value={expCaption}
+                      onChange={(e) => setExpCaption(e.target.value)}
+                      placeholder="Conte como foi sua aventura com família e amigos no Eco Parque Pocinho..."
+                      className="w-full px-4 py-3 rounded-xl bg-[#08100C] border border-white/15 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#A3E635]"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 px-5 rounded-xl bg-[#A3E635] hover:bg-[#84CC16] text-[#08100C] font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#A3E635]/15"
+                  >
+                    <LucideIcon name="Send" className="w-4 h-4" />
+                    <span>Publicar no Mural & Habilitar Redes</span>
+                  </button>
+                </form>
+
+                {/* Feed do Mural com Botões Instagram e Facebook */}
+                <div className="lg:col-span-7 space-y-6">
+                  {experiences.map((exp) => (
+                    <article
+                      key={exp.id}
+                      className="bg-[#0E1913] border border-white/10 rounded-3xl overflow-hidden shadow-xl"
+                    >
+                      <div className="p-5 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-[#A3E635]/20 border border-[#A3E635]/40 text-[#A3E635] font-bold flex items-center justify-center">
+                            {exp.author.charAt(0).toUpperCase()}
+                          </div>
+                          <div>
+                            <h4 className="text-sm font-bold text-white">{exp.author}</h4>
+                            <p className="text-[11px] text-neutral-400">
+                              {exp.modality} • {exp.dateLabel}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-1 text-[#FDE047]">
+                          {Array.from({ length: exp.rating }).map((_, idx) => (
+                            <LucideIcon key={idx} name="Star" className="w-3.5 h-3.5" />
+                          ))}
+                        </div>
+                      </div>
+
+                      {exp.mediaUrl && (
+                        <div className="relative bg-black max-h-80 overflow-hidden">
+                          {exp.mediaType === 'video' ? (
+                            <video src={exp.mediaUrl} controls className="w-full max-h-80 object-cover" />
+                          ) : (
+                            <img
+                              src={exp.mediaUrl}
+                              alt={exp.modality}
+                              className="w-full max-h-80 object-cover"
+                            />
+                          )}
+                        </div>
+                      )}
+
+                      <div className="p-5 sm:p-6 space-y-4">
+                        <p className="text-sm text-neutral-200 leading-relaxed">“{exp.caption}”</p>
+
+                        <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                          <span className="text-xs text-neutral-400">
+                            Compartilhe esta experiência oficial:
+                          </span>
+
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <button
+                              type="button"
+                              onClick={() => shareToSocial('instagram', exp)}
+                              className="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-amber-500 text-white font-bold text-xs flex items-center gap-1.5 hover:brightness-110 transition-all"
+                            >
+                              <LucideIcon name="Instagram" className="w-3.5 h-3.5" />
+                              <span>Publicar no Instagram</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => shareToSocial('facebook', exp)}
+                              className="px-4 py-2 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white font-bold text-xs flex items-center gap-1.5 transition-all"
+                            >
+                              <LucideIcon name="Facebook" className="w-3.5 h-3.5" />
+                              <span>Publicar no Facebook</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </main>
+          )}
+
+          {/* VISÃO 3: GESTÃO OPERACIONAL, AGENDA & COMPROVANTES */}
+          {activeView === 'operacional' && (
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>Central Operacional Eco Parque Pocinho • {OFFICIAL_WHATSAPP_DISPLAY}</span>
+                  </div>
+                  <h1 className="font-serif-nature text-3xl sm:text-4xl font-bold text-white">
+                    Agenda de Reservas & Comprovantes
+                  </h1>
+                  <p className="text-sm text-neutral-400 mt-1">
+                    Acompanhe as reservas confirmadas, valide comprovantes enviados pelos clientes e dispare confirmações pelo WhatsApp.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => setActiveView('portal')}
+                  className="self-start lg:self-auto px-5 py-3 rounded-xl bg-[#A3E635] text-[#08100C] font-bold text-sm hover:brightness-110 transition-all flex items-center gap-2"
+                >
+                  <span>+ Nova Reserva</span>
+                  <LucideIcon name="ArrowRight" className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Filtros */}
+              <div className="flex flex-wrap items-center gap-2 my-6">
+                <button
+                  onClick={() => setWorkspaceFilter('all')}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                    workspaceFilter === 'all'
+                      ? 'bg-[#A3E635] text-[#08100C]'
+                      : 'bg-[#0E1913] text-neutral-300 border border-white/10'
+                  }`}
+                >
+                  Todas as Reservas ({bookingsList.length})
+                </button>
+                {SERVICES_DATA.map((s) => (
+                  <button
+                    key={s.id}
+                    onClick={() => setWorkspaceFilter(s.id)}
+                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                      workspaceFilter === s.id
+                        ? 'bg-[#A3E635] text-[#08100C]'
+                        : 'bg-[#0E1913] text-neutral-300 border border-white/10'
+                    }`}
+                  >
+                    {s.title}
+                  </button>
+                ))}
+              </div>
+
+              {/* Lista de Reservas */}
+              <div className="space-y-4">
+                {filteredBookings.map((item) => (
+                  <div
+                    key={item.id}
+                    className="bg-[#0E1913] border border-white/10 hover:border-[#A3E635]/40 rounded-2xl p-6 transition-all"
+                  >
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                      <div className="space-y-2 max-w-2xl">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30">
+                            {item.id}
+                          </span>
+                          <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
+                            ● {item.status}
+                          </span>
+                          <span className="text-xs text-neutral-400">
+                            Data: <strong className="text-white">{item.date.split('-').reverse().join('/')}</strong> às{' '}
+                            <strong className="text-white">{item.time}</strong>
+                          </span>
+                        </div>
+
+                        <h3 className="text-lg font-bold text-white">{item.clientName}</h3>
+
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-300">
+                          <span className="flex items-center gap-1.5">
+                            <LucideIcon name="Users" className="w-3.5 h-3.5 text-[#A3E635]" />
+                            {item.groupInfo}
+                          </span>
+                          <span className="flex items-center gap-1.5">
+                            <LucideIcon name="Phone" className="w-3.5 h-3.5 text-emerald-400" />
+                            {item.phone}
+                          </span>
+                        </div>
+
+                        <div className="pt-1 text-xs text-neutral-400">
+                          <strong className="text-neutral-200">{item.serviceTitle}</strong> — {item.packageName} ({item.details})
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 border-white/10">
+                        <div className="text-left lg:text-right space-y-1">
+                          <p className="text-xs font-bold text-[#FDE047]">
+                            Total: {item.totalPrice} • {item.paymentMethod}
+                          </p>
+                          <p className="text-[11px] font-mono text-emerald-300 flex items-center lg:justify-end gap-1.5">
+                            <LucideIcon name="FileCheck2" className="w-3.5 h-3.5" />
+                            <span>Comprovante: {item.receiptFileName}</span>
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-2.5 mt-1">
+                          <button
+                            onClick={() =>
+                              triggerToast(
+                                `Comprovante ${item.id} aprovado!`,
+                                `Check-in liberado na portaria do Eco Parque Pocinho para ${item.clientName}.`
+                              )
+                            }
+                            className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition-all"
+                          >
+                            Validar Comprovante
+                          </button>
+
+                          <a
+                            href={buildWhatsAppUrl(item)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#05180C] font-bold text-xs transition-all flex items-center gap-2 shadow-lg"
+                          >
+                            <LucideIcon name="MessageCircle" className="w-4 h-4" />
+                            <span>Enviar WhatsApp</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </main>
+          )}
+
+          {/* MODAL DE CONFIRMAÇÃO DA RESERVA */}
+          {confirmedBooking && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+              <div className="bg-[#0E1913] border border-[#A3E635]/50 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+                <button
+                  onClick={() => setConfirmedBooking(null)}
+                  className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-neutral-400 hover:text-white"
+                  aria-label="Fechar modal"
+                >
+                  <LucideIcon name="X" className="w-5 h-5" />
+                </button>
+
+                <div className="w-14 h-14 rounded-2xl bg-[#A3E635]/15 border border-[#A3E635]/40 flex items-center justify-center text-[#A3E635] mb-5">
+                  <LucideIcon name="CheckCircle2" className="w-8 h-8" />
+                </div>
+
+                <span className="text-xs font-bold uppercase tracking-widest text-[#A3E635]">
+                  Pré-Reserva Registrada • Protocolo {confirmedBooking.id}
+                </span>
+                <h3 className="font-serif-nature text-2xl sm:text-3xl font-bold text-white mt-1">
+                  Seu Dia de Aventura Está Reservado!
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-300 mt-2 leading-relaxed">
+                  Envie agora o resumo e a confirmação do pagamento diretamente para o WhatsApp oficial do <strong className="text-white">Eco Parque Pocinho ({OFFICIAL_WHATSAPP_DISPLAY})</strong>.
+                </p>
+
+                <div className="mt-6 bg-[#08100C] border border-white/10 rounded-2xl p-4 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-neutral-400">Experiência:</span>
+                    <span className="text-white font-semibold">{confirmedBooking.serviceTitle}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-neutral-400">Data & Horário:</span>
+                    <span className="text-[#A3E635] font-bold">
+                      {confirmedBooking.date.split('-').reverse().join('/')} às {confirmedBooking.time}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-neutral-400">Pagamento:</span>
+                    <span className="text-[#FDE047] font-semibold">{confirmedBooking.paymentMethod}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-neutral-400">Comprovante:</span>
+                    <span className="text-emerald-400 font-mono truncate max-w-[220px]">
+                      {confirmedBooking.receiptFileName}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={buildWhatsAppUrl(confirmedBooking)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#05180C] font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
+                  >
+                    <LucideIcon name="MessageCircle" className="w-4 h-4" />
+                    <span>Concluir no WhatsApp Oficial</span>
+                    <LucideIcon name="ExternalLink" className="w-3.5 h-3.5" />
+                  </a>
+
+                  <button
+                    onClick={() => {
+                      setConfirmedBooking(null);
+                      setActiveView('operacional');
+                    }}
+                    className="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-all"
+                  >
+                    Ver na Gestão
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* FOOTER */}
+          <footer className="bg-[#050A07] border-t border-white/10 py-12 pb-24 sm:pb-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <span className="font-serif-nature text-lg font-bold tracking-wide text-white">
+                  ECO PARQUE POCINHO
+                </span>
+                <p className="text-xs text-neutral-400 mt-1">
+                  Paintball • Airsoft • Gel Blaster • Carabina • Infláveis • Recreação • Trilhas • Observação de Pássaros • Camping • Futebol • Pescaria
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-xs text-neutral-400">
+                <a
+                  href={directParkWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[#A3E635] hover:underline font-semibold"
+                >
+                  <LucideIcon name="Phone" className="w-4 h-4" />
+                  <span>WhatsApp: {OFFICIAL_WHATSAPP_DISPLAY}</span>
+                </a>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-[#FDE047] hover:underline font-semibold"
+                >
+                  <LucideIcon name="Instagram" className="w-4 h-4" />
+                  <span>{INSTAGRAM_HANDLE}</span>
+                </a>
+                <span className="px-3.5 py-1.5 rounded-full bg-[#0E1913] border border-[#A3E635]/35 text-[#D9F99D] font-medium tracking-wide">
+                  Designed by Eng° Produção Alan Gondim
+                </span>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
